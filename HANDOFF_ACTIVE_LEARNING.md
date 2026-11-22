@@ -84,9 +84,20 @@ same random 1 % for every rule within a seed.
    `(run, stem, catapult_s, peak_kb)` in one table, and sanity-check against the GNU
    parallel joblogs where scratch still has them (`make sweep-estimate` reads those).
    A tool for this belongs in `wa-hls4ml-search/slurm/tools/` (facts only, read-only).
+   Done: `make design-cost` in wa-hls4ml-search; the table for all 484,592 nangate45
+   designs is `nangate45/design_cost_nangate45.tsv` in the archive (columns in the
+   archive README). For 837 3-layer designs listed as `tarball_first_attempt` in
+   `nangate45/corrections_20261122/corrected_designs.tsv` the time is from an earlier
+   attempt of the same design.
 2. **Pools and test sets** from the existing split builders in
    `wa-hls4ml-models/dataset/` (`build_split_generic.py`, `build_22nm_splits.py`),
    plus a design-index column so a rule can name what it picks.
+   Done: `wa-hls4ml-models/active_learning/prep_groups.py` writes numpy per depth with
+   (run, stem) ids. Use a build from 2026-11-22 or later (`$SCRATCH/al_replay/raw_20261122`,
+   about 2 minutes per rebuild for 3 layers): 2,703 3-layer designs were resynthesised on
+   2026-11-20 to 22, and 19 of them (`run_20260604_173538_d4da9e4b`) held the report of
+   another network before, so builds from before then (`raw`, `raw_actfix`) have stale
+   labels for 2,256 3-layer rows and wrong features for those 19.
 
 ## Model and training
 
